@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIRKULA — Bersama Wujudkan Ekonomi Sirkular</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+              amber: '#F59E0B',
+              dark: '#0F172A',
+              slate: '#1E293B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js & Lucide Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+  <!-- ==================== TOAST CONTAINER (BOTTOM-RIGHT) ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== 1. HALAMAN LOGIN & DAFTAR ==================== -->
+  <section id="view-login" class="min-h-screen w-full flex flex-col lg:flex-row bg-white">
+    <!-- Left Dark Branding Panel -->
+    <div class="lg:w-[50%] bg-[#0F172A] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
+      <div class="absolute -top-28 -left-28 w-96 h-96 bg-yellow-400/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -right-24 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Custom SVG Logo -->
+      <div class="relative z-10 flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-500 p-2.5 shadow-lg shadow-yellow-500/20 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
+            <path d="M32 8C19.8 8 9.8 17.2 8.2 29" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M27 3L34 8.5L26.5 14" fill="#0F172A"/>
+            <path d="M55.8 35C54.2 46.8 44.2 56 32 56C23.5 56 16 51.5 11.8 44.8" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M51 39L56.5 32L61 39.5" fill="#0F172A"/>
+            <path d="M40 12.5C47.8 15.8 53.6 22.8 55.4 31.2" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="6.5" fill="#0F172A"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-white block leading-none">SIRKULA</span>
+          <span class="text-[11px] font-semibold text-yellow-400 tracking-wide">Circular Supply Chain Platform</span>
+        </div>
+      </div>
+
+      <!-- Hero Copy & 3 Role Pillars -->
+      <div class="relative z-10 my-10 lg:my-0 max-w-xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-yellow-300 text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Ekosistem Rantai Pasok Material Daur Ulang
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-[1.15] text-white mb-4">
+          Bersama Wujudkan <span class="text-yellow-400">Ekonomi Sirkular</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-8">
+          Platform terpadu berbasis pesanan industri yang menghubungkan pasokan material daur ulang masyarakat dengan kebutuhan bahan baku sekunder melalui verifikasi kualitas dan pelacakan transparan.
+        </p>
+
+        <!-- 3 Role Pillars -->
+        <div class="space-y-3">
+          <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center shrink-0">
+              <i data-lucide="factory" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Industri Pemesan</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Mengajukan pesanan bahan baku sesuai spesifikasi mutu & mengonfirmasi realisasi pengolahan.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-yellow-400/20 text-yellow-300 flex items-center justify-center shrink-0">
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Masyarakat & Bank Sampah Penjual</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Menawarkan material terpilah langsung ke pesanan industri aktif dan menerima pencairan insentif.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-white">Petugas Pemeriksa & Koordinator</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Mengkonsolidasi pasokan peta, melakukan uji mutu 4 parameter, dan menyalurkan batch lolos ke industri.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex items-center justify-between text-xs text-slate-400 pt-6 border-t border-white/10">
+        <span>© 2026 SIRKULA Indonesia</span>
+        <span>Transparan • Terverifikasi • Berkelanjutan</span>
+      </div>
+    </div>
+
+    <!-- Right Auth Form Panel -->
+    <div class="lg:w-[50%] flex items-center justify-center p-6 sm:p-10 lg:p-14 bg-[#F8FAFC]">
+      <div class="w-full max-w-lg bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 fade-in">
+        <!-- Mode Toggle -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-xl mb-6">
+          <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2.5 rounded-lg text-sm font-bold bg-white text-slate-900 shadow-sm transition">Masuk</button>
+          <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-800 transition">Daftar Akun</button>
+        </div>
+
+        <div class="mb-5">
+          <h2 id="auth-title" class="text-2xl font-extrabold text-slate-900 tracking-tight">Masuk ke SIRKULA</h2>
+          <p class="text-sm text-slate-500 mt-1">Pilih peran Anda di bawah ini. Akun demo terisi otomatis agar siap digunakan.</p>
+        </div>
+
+        <!-- 3 Role Selection Cards -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Pilih Peran Akses</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="selectLoginRole('masyarakat')" id="login-role-masyarakat" class="login-role-card p-3 rounded-xl border-2 border-yellow-400 bg-yellow-50/70 text-left transition flex flex-col gap-1.5">
+              <div class="w-8 h-8 rounded-lg bg-yellow-400 text-slate-900 flex items-center justify-center">
+                <i data-lucide="home" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-900 leading-tight">Masyarakat / Bank Sampah</span>
+              <span class="text-[10px] text-slate-500 leading-snug">Penjual & Pemasok Material</span>
+            </button>
+
+            <button type="button" onclick="selectLoginRole('industri')" id="login-role-industri" class="login-role-card p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition flex flex-col gap-1.5">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                <i data-lucide="factory" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 leading-tight">Industri Pembeli</span>
+              <span class="text-[10px] text-slate-500 leading-snug">Pemesan Bahan Baku</span>
+            </button>
+
+            <button type="button" onclick="selectLoginRole('petugas')" id="login-role-petugas" class="login-role-card p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition flex flex-col gap-1.5">
+              <div class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <span class="text-xs font-bold text-slate-800 leading-tight">Petugas Pemeriksa</span>
+              <span class="text-[10px] text-slate-500 leading-snug">Verifikator & Koordinator</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form onsubmit="handleLogin(event)" class="space-y-4">
+          <div id="register-name-wrap" class="hidden">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Lengkap / Perusahaan</label>
+            <input type="text" id="login-fullname" value="Fadil Febriyanto" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
+            <input type="email" id="login-email" value="fadil@sirkula.id" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+            <input type="password" id="login-password" value="sirkula2026" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+          </div>
+
+          <div id="login-account-hint" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-amber-500 shrink-0"></i>
+            <span>Akun aktif: <strong>Fadil Febriyanto</strong> — Bank Sampah Sejahtera Surabaya</span>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            <span>Masuk ke SIRKULA</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. APLIKASI UTAMA (SETELAH LOGIN) ==================== -->
+  <div id="view-app" class="hidden min-h-screen flex bg-[#F8FAFC]">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-drawer-backdrop" onclick="closeMobileDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
+      <div class="h-16 px-6 flex items-center justify-between border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-yellow-400 to-amber-500 p-2 flex items-center justify-center shadow-xs">
+            <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
+              <path d="M32 8C19.8 8 9.8 17.2 8.2 29" stroke="#0F172A" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M55.8 35C54.2 46.8 44.2 56 32 56C23.5 56 16 51.5 11.8 44.8" stroke="#0F172A" stroke-width="6.5" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="7" fill="#0F172A"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-lg font-extrabold tracking-tight text-slate-900 block leading-none">SIRKULA</span>
+            <span class="text-[10px] font-semibold text-amber-600 tracking-wide">Ekonomi Sirkular</span>
+          </div>
+        </div>
+        <button onclick="closeMobileDrawer()" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 6 Navigation Links -->
+      <nav class="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
+        <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Beranda</span>
+        </button>
+
+        <div class="pt-4 pb-1.5 px-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Modul Platform</div>
+
+        <button onclick="navigateTo('order')" data-nav="order" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span>SIRKULA Order</span></span>
+          <span id="nav-badge-order" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-yellow-100 text-amber-800">0</span>
+        </button>
+
+        <button onclick="navigateTo('map')" data-nav="map" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4"></i><span>SIRKULA Map</span></span>
+          <span id="nav-badge-map" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">0</span>
+        </button>
+
+        <button onclick="navigateTo('check')" data-nav="check" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>SIRKULA Check</span></span>
+          <span id="nav-badge-check" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700">0</span>
+        </button>
+
+        <button onclick="navigateTo('track')" data-nav="track" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <span class="flex items-center gap-3"><i data-lucide="truck" class="w-4 h-4"></i><span>SIRKULA Track</span></span>
+          <span id="nav-badge-track" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-600">0</span>
+        </button>
+
+        <div class="pt-4 pb-1.5 px-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Akun</div>
+
+        <button onclick="navigateTo('profile')" data-nav="profile" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="user-circle" class="w-4 h-4"></i>
+          <span>Profil Saya</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Logout -->
+      <div class="p-4 border-t border-slate-100">
+        <button onclick="handleLogout()" class="w-full py-2.5 px-3.5 rounded-xl text-slate-600 hover:bg-rose-50 hover:text-rose-600 text-sm font-semibold flex items-center gap-3 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 lg:pl-64 flex flex-col min-h-screen w-full">
+
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="openMobileDrawer()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h1 id="topbar-page-title" class="text-lg font-extrabold text-slate-900 tracking-tight truncate">Beranda</h1>
+          <span id="topbar-role-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border"></span>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Quick Role Switcher -->
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200">
+            <i data-lucide="repeat" class="w-3.5 h-3.5 text-slate-500 hidden sm:block"></i>
+            <select id="quick-role-select" onchange="switchActiveRole(this.value)" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none cursor-pointer">
+              <option value="masyarakat">Masyarakat (Penjual)</option>
+              <option value="industri">Industri (Pembeli)</option>
+              <option value="petugas">Petugas (Pemeriksa)</option>
+            </select>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button onclick="toggleNotifPopover()" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 relative transition" aria-label="Notifikasi">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notif-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+            <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-slate-200 p-4 z-50 fade-in">
+              <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-100">
+                <span class="text-xs font-bold text-slate-900">Aksi & Notifikasi Peran</span>
+                <button onclick="toggleNotifPopover()" class="text-xs font-semibold text-amber-600 hover:underline">Tutup</button>
+              </div>
+              <div id="notif-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <!-- Logout Icon Button -->
+          <button onclick="handleLogout()" title="Keluar" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-600 text-slate-600 transition">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+        <section id="page-dashboard" class="app-page fade-in space-y-6"></section>
+        <section id="page-order" class="app-page hidden fade-in space-y-6"></section>
+        <section id="page-map" class="app-page hidden fade-in space-y-5"></section>
+        <section id="page-check" class="app-page hidden fade-in space-y-6"></section>
+        <section id="page-track" class="app-page hidden fade-in space-y-6"></section>
+        <section id="page-profile" class="app-page hidden fade-in space-y-6"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Modal: Industri Buat Pesanan Bahan Baku -->
+  <div id="modal-create-order" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-slate-900">Buat Pesanan Bahan Baku</h3>
+        <button onclick="closeModal('modal-create-order')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitCreateOrder(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Material</label>
+          <select id="ord-material" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium">
+            <option value="Plastik PET">Plastik PET</option>
+            <option value="Plastik HDPE">Plastik HDPE</option>
+            <option value="Kertas/Karton">Kertas/Karton</option>
+            <option value="Logam/Aluminium">Logam/Aluminium</option>
+            <option value="Kaca">Kaca</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Volume Target (kg)</label>
+            <input type="number" id="ord-target" min="50" value="500" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Penawaran (Rp/kg)</label>
+            <input type="number" id="ord-price" min="500" value="3400" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Standar Kualitas</label>
+          <input type="text" id="ord-spec" value="Bersih, kering, bebas label & kontaminasi <2%" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Lokasi Penerimaan</label>
+            <input type="text" id="ord-loc" value="Kawasan Industri Rungkut SIER" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tenggat Waktu</label>
+            <input type="text" id="ord-deadline" value="28 Des 2026" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-create-order')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 text-xs font-bold">Publikasikan Pesanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Masyarakat Tawarkan / Jual Material -->
+  <div id="modal-sell-material" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-slate-900">Tawarkan / Jual Material</h3>
+        <button onclick="closeModal('modal-sell-material')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitSellMaterial(event)" class="space-y-3.5">
+        <input type="hidden" id="sell-order-id" />
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3.5 text-xs">
+          <p id="sell-order-title" class="font-bold text-slate-900"></p>
+          <p id="sell-order-price" class="text-emerald-700 font-semibold mt-0.5"></p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Dijual (kg)</label>
+            <input type="number" id="sell-qty" min="5" max="500" value="40" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kondisi Material</label>
+            <select id="sell-cond" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+              <option value="Bersih & Terpilah">Bersih & Terpilah</option>
+              <option value="Cukup Bersih">Cukup Bersih</option>
+              <option value="Perlu Bilas Ringan">Perlu Bilas Ringan</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Jemput / Drop</label>
+          <input type="text" id="sell-addr" value="Bank Sampah Sejahtera, Wonokromo, Surabaya" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-sell-material')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 text-xs font-bold">Kirim Penawaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Masyarakat Daftarkan Stok Material di Peta -->
+  <div id="modal-add-stock" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-slate-900">Daftarkan Stok Material Saya</h3>
+        <button onclick="closeModal('modal-add-stock')" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="submitAddStock(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Jenis Material</label>
+          <select id="stk-material" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+            <option value="Plastik PET">Plastik PET</option>
+            <option value="Plastik HDPE">Plastik HDPE</option>
+            <option value="Kertas/Karton">Kertas/Karton</option>
+            <option value="Logam/Aluminium">Logam/Aluminium</option>
+            <option value="Kaca">Kaca</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Berat Tersedia (kg)</label>
+            <input type="number" id="stk-kg" min="5" value="65" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Zona Area</label>
+            <select id="stk-zone" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs">
+              <option value="Wonokromo">Wonokromo</option>
+              <option value="Gubeng">Gubeng</option>
+              <option value="Sukolilo">Sukolilo</option>
+              <option value="Rungkut SIER">Rungkut SIER</option>
+              <option value="Waru">Waru</option>
+              <option value="Kenjeran">Kenjeran</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kondisi</label>
+            <input type="text" id="stk-cond" value="Bersih & Kering" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Waktu Tersedia</label>
+            <input type="text" id="stk-time" value="Hari ini, 08:00–17:00" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <div class="flex gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-add-stock')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 text-xs font-bold">Simpan ke Peta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    // ==================== 1. CENTRALIZED ROLE PROFILES & STATE ====================
+    const ACCOUNTS = {
+      masyarakat: {
+        role: 'masyarakat',
+        name: 'Fadil Febriyanto',
+        org: 'Bank Sampah Sejahtera Surabaya',
+        email: 'fadil@sirkula.id',
+        phone: '0895-3373-7453',
+        location: 'Wonokromo, Surabaya',
+        badgeText: 'Masyarakat / Penjual',
+        badgeClass: 'bg-yellow-50 text-amber-800 border-yellow-300',
+        avatarBg: 'bg-yellow-400 text-slate-900'
+      },
+      industri: {
+        role: 'industri',
+        name: 'PT Plastindo Nusantara',
+        org: 'Kawasan Industri Rungkut SIER',
+        email: 'procurement@plastindo.co.id',
+        phone: '(031) 843-9921',
+        location: 'Rungkut SIER, Surabaya',
+        badgeText: 'Industri / Pembeli',
+        badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
+        avatarBg: 'bg-slate-900 text-yellow-400'
+      },
+      petugas: {
+        role: 'petugas',
+        name: 'Raka Pratama',
+        org: 'Koordinator Kualitas SIRKULA',
+        email: 'petugas@sirkula.id',
+        phone: '0812-3409-8812',
+        location: 'Hub Operasional Surabaya',
+        badgeText: 'Petugas / Pemeriksa',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        avatarBg: 'bg-emerald-600 text-white'
+      }
+    };
+
+    const PAGE_TITLES = {
+      dashboard: 'Beranda',
+      order: 'SIRKULA Order',
+      map: 'SIRKULA Map',
+      check: 'SIRKULA Check',
+      track: 'SIRKULA Track',
+      profile: 'Profil Saya'
+    };
+
+    const ZONE_COORDS = {
+      'Kenjeran': { x: 470, y: 75 },
+      'Gubeng': { x: 310, y: 155 },
+      'Sukolilo': { x: 515, y: 175 },
+      'Wonokromo': { x: 225, y: 235 },
+      'Rungkut SIER': { x: 475, y: 285 },
+      'Waru': { x: 335, y: 355 }
+    };
+
+    const state = {
+      activeRole: 'masyarakat',
+      currentPage: 'dashboard',
+      mapFilter: 'Semua',
+      orderFilter: 'Semua',
+      selectedPinId: 'src-1',
+      selectedPinIdsForBatch: new Set(),
+      selectedCheckId: 'CHK-101',
+      selectedTrackId: 'TRK-501',
+      charts: { dashboard: null },
+
+      // Masyarakat wallet
+      masyarakatSaldoCair: 425000,
+      masyarakatSaldoTertahan: 128000,
+
+      // Orders (Created by Industri, fulfilled by Masyarakat)
+      orders: [
+        { id: 'ORD-01', buyer: 'PT Plastindo Nusantara', material: 'Plastik PET', targetKg: 500, collectedKg: 320, price: 3200, spec: 'Botol bening, bebas label & tutup, kering', location: 'Kawasan Industri Rungkut SIER', deadline: '20 Des 2026', status: 'Terbuka' },
+        { id: 'ORD-02', buyer: 'PT Plastindo Nusantara', material: 'Plastik HDPE', targetKg: 350, collectedKg: 190, price: 3800, spec: 'Jerigen/botol tebal bersih, bebas minyak', location: 'Kawasan Industri Rungkut SIER', deadline: '24 Des 2026', status: 'Terbuka' },
+        { id: 'ORD-03', buyer: 'PT Kertas Surya Abadi', material: 'Kertas/Karton', targetKg: 800, collectedKg: 540, price: 2400, spec: 'Karton kering kadar air <10%, terlipat', location: 'Margomulyo, Surabaya', deadline: '22 Des 2026', status: 'Terbuka' },
+        { id: 'ORD-04', buyer: 'PT Alumindo Recyclers', material: 'Logam/Aluminium', targetKg: 200, collectedKg: 145, price: 12500, spec: 'Kaleng pipih, bebas cairan & besi', location: 'Waru, Sidoarjo', deadline: '27 Des 2026', status: 'Terbuka' }
+      ],
+
+      // Offers from Masyarakat to Industri Orders
+      offers: [
+        { id: 'OFR-01', orderId: 'ORD-01', buyer: 'PT Plastindo Nusantara', seller: 'Fadil Febriyanto', sellerOrg: 'Bank Sampah Sejahtera Surabaya', material: 'Plastik PET', kg: 60, price: 3200, cond: 'Bersih & Terpilah', addr: 'Wonokromo, Surabaya', status: 'Menunggu Persetujuan' },
+        { id: 'OFR-02', orderId: 'ORD-02', buyer: 'PT Plastindo Nusantara', seller: 'Bank Sampah Pelangi', sellerOrg: 'Gubeng, Surabaya', material: 'Plastik HDPE', kg: 85, price: 3800, cond: 'Bersih & Terpilah', addr: 'Gubeng, Surabaya', status: 'Disetujui' }
+      ],
+
+      // Map Supply Points
+      mapSources: [
+        { id: 'src-1', name: 'Bank Sampah Sejahtera', owner: 'Fadil Febriyanto', zone: 'Wonokromo', material: 'Plastik PET', kg: 110, cond: 'Bersih & Kering', time: '08:00–17:00', x: 225, y: 235 },
+        { id: 'src-2', name: 'Bank Sampah Pelangi', owner: 'Komunitas Gubeng', zone: 'Gubeng', material: 'Plastik PET', kg: 135, cond: 'Terpilah Baik', time: '09:00–16:00', x: 310, y: 155 },
+        { id: 'src-3', name: 'TPS3R Sukolilo Hijau', owner: 'Pengelola Sukolilo', zone: 'Sukolilo', material: 'Kertas/Karton', kg: 210, cond: 'Kering Terlipat', time: '07:00–15:00', x: 515, y: 175 },
+        { id: 'src-4', name: 'Paguyuban Waru Bersih', owner: 'Bank Sampah Waru', zone: 'Waru', material: 'Logam/Aluminium', kg: 90, cond: 'Pipih Bersih', time: '08:00–16:00', x: 335, y: 355 },
+        { id: 'src-5', name: 'Komunitas Kenjeran Asri', owner: 'Warga Kenjeran', zone: 'Kenjeran', material: 'Plastik HDPE', kg: 95, cond: 'Bersih & Kering', time: '09:00–17:00', x: 470, y: 75 }
+      ],
+
+      // Quality Inspection Queue & History (SIRKULA Check)
+      checkItems: [
+        { id: 'CHK-101', material: 'Plastik PET', kg: 145, seller: 'Fadil Febriyanto', source: 'Bank Sampah Sejahtera + Pelangi', buyer: 'PT Plastindo Nusantara', price: 3200, status: 'Menunggu Pemeriksaan', category: null, note: '' },
+        { id: 'CHK-102', material: 'Plastik HDPE', kg: 95, seller: 'Komunitas Kenjeran Asri', source: 'Komunitas Kenjeran Asri', buyer: 'PT Plastindo Nusantara', price: 3800, status: 'Menunggu Pemeriksaan', category: null, note: '' },
+        { id: 'CHK-099', material: 'Plastik PET', kg: 80, seller: 'Fadil Febriyanto', source: 'Bank Sampah Sejahtera', buyer: 'PT Plastindo Nusantara', price: 3200, status: 'Memenuhi Standar', category: 'Memenuhi Standar', note: 'Kualitas sangat baik, kontaminasi <1%, siap kirim.', dispatched: true },
+        { id: 'CHK-098', material: 'Kertas/Karton', kg: 45, seller: 'Fadil Febriyanto', source: 'Bank Sampah Sejahtera', buyer: 'PT Kertas Surya Abadi', price: 2400, status: 'Perlu Pemilahan / Pembersihan Ulang', category: 'Perlu Pemilahan / Pembersihan Ulang', note: 'Sebagian karton masih lembap, mohon dikeringkan ulang sebelum kirim.', dispatched: false }
+      ],
+
+      // Shipments & Processing (SIRKULA Track)
+      shipments: [
+        { id: 'TRK-501', batchId: 'CHK-099', material: 'Plastik PET', kg: 80, seller: 'Fadil Febriyanto', origin: 'Bank Sampah Sejahtera', buyer: 'PT Plastindo Nusantara', price: 3200, stage: 3, receivedKg: 0, rejectedKg: 0, processedKg: 0, status: 'Dalam Pengiriman', payoutStatus: 'Menunggu Konfirmasi Industri' },
+        { id: 'TRK-498', batchId: 'CHK-095', material: 'Plastik PET', kg: 120, seller: 'Fadil Febriyanto', origin: 'Bank Sampah Sejahtera', buyer: 'PT Plastindo Nusantara', price: 3200, stage: 5, receivedKg: 118, rejectedKg: 2, processedKg: 118, status: 'Selesai Diolah', payoutStatus: 'Dana Cair ke Saldo' },
+        { id: 'TRK-495', batchId: 'CHK-091', material: 'Logam/Aluminium', kg: 90, seller: 'Paguyuban Waru Bersih', origin: 'Paguyuban Waru Bersih', buyer: 'PT Alumindo Recyclers', price: 12500, stage: 5, receivedKg: 90, rejectedKg: 0, processedKg: 90, status: 'Selesai Diolah', payoutStatus: 'Dana Cair ke Saldo' }
+      ],
+
+      // Real-time Activity Log
+      activities: [
+        { time: 'Baru saja', role: 'masyarakat', text: 'Fadil Febriyanto mengajukan penawaran 60 kg Plastik PET ke PT Plastindo Nusantara.' },
+        { time: '1 jam lalu', role: 'petugas', text: 'Petugas Raka Pratama meloloskan batch CHK-099 (80 kg Plastik PET) ke SIRKULA Track.' },
+        { time: 'Kemarin', role: 'industri', text: 'PT Plastindo Nusantara mengonfirmasi 118 kg Plastik PET selesai diolah menjadi bahan baku.' }
+      ]
+    };
+
+    // ==================== 2. UTILITIES ====================
+    function formatRp(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const dot = type === 'error' ? 'bg-rose-500' : type === 'warning' ? 'bg-amber-400' : 'bg-emerald-400';
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-[#0F172A] text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs font-semibold flex items-center gap-2.5 fade-in';
+      el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full ${dot} shrink-0"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function logActivity(text) {
+      state.activities.unshift({ time: 'Baru saja', role: state.activeRole, text });
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function getMaterialColor(mat) {
+      if (mat.includes('PET')) return '#F59E0B';
+      if (mat.includes('HDPE')) return '#EA580C';
+      if (mat.includes('Kertas')) return '#0EA5E9';
+      if (mat.includes('Logam')) return '#8B5CF6';
+      return '#10B981';
+    }
+
+    // ==================== 3. AUTH & ROLE SWITCHING ====================
+    function switchAuthTab(mode) {
+      const l = document.getElementById('auth-tab-login');
+      const r = document.getElementById('auth-tab-register');
+      const nw = document.getElementById('register-name-wrap');
+      const title = document.getElementById('auth-title');
+      if (mode === 'login') {
+        l.className = 'py-2.5 rounded-lg text-sm font-bold bg-white text-slate-900 shadow-sm transition';
+        r.className = 'py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-800 transition';
+        nw.classList.add('hidden');
+        title.textContent = 'Masuk ke SIRKULA';
+      } else {
+        r.className = 'py-2.5 rounded-lg text-sm font-bold bg-white text-slate-900 shadow-sm transition';
+        l.className = 'py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-800 transition';
+        nw.classList.remove('hidden');
+        title.textContent = 'Daftar Akun SIRKULA';
+      }
+    }
+
+    function selectLoginRole(role) {
+      state.activeRole = role;
+      const acc = ACCOUNTS[role];
+
+      document.querySelectorAll('.login-role-card').forEach(c => {
+        c.className = 'login-role-card p-3 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-left transition flex flex-col gap-1.5';
+        c.querySelector('div').className = 'w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center';
+      });
+      const activeCard = document.getElementById(`login-role-${role}`);
+      const activeBorder = role === 'masyarakat' ? 'border-yellow-400 bg-yellow-50/70' : role === 'industri' ? 'border-blue-500 bg-blue-50/60' : 'border-emerald-500 bg-emerald-50/60';
+      const activeIcon = role === 'masyarakat' ? 'bg-yellow-400 text-slate-900' : role === 'industri' ? 'bg-blue-600 text-white' : 'bg-emerald-600 text-white';
+
+      activeCard.className = `login-role-card p-3 rounded-xl border-2 ${activeBorder} text-left transition flex flex-col gap-1.5`;
+      activeCard.querySelector('div').className = `w-8 h-8 rounded-lg ${activeIcon} flex items-center justify-center`;
+
+      document.getElementById('login-email').value = acc.email;
+      document.getElementById('login-fullname').value = acc.name;
+      document.getElementById('login-account-hint').innerHTML = `<i data-lucide="info" class="w-4 h-4 text-amber-500 shrink-0"></i><span>Akun aktif: <strong>${acc.name}</strong> — ${acc.org}</span>`;
+      lucide.createIcons();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('view-app').classList.remove('hidden');
+      syncRoleChrome();
+      navigateTo('dashboard');
+      showToast(`Masuk sebagai ${ACCOUNTS[state.activeRole].name} (${ACCOUNTS[state.activeRole].badgeText})`);
+    }
+
+    function handleLogout() {
+      closeMobileDrawer();
+      document.getElementById('view-app').classList.add('hidden');
+      document.getElementById('view-login').classList.remove('hidden');
+      showToast('Anda telah keluar dari SIRKULA.');
+    }
+
+    function switchActiveRole(role) {
+      state.activeRole = role;
+      syncRoleChrome();
+      renderCurrentPage();
+      showToast(`Berpindah peran ke ${ACCOUNTS[role].name} (${ACCOUNTS[role].badgeText})`);
+    }
+
+    function syncRoleChrome() {
+      const acc = ACCOUNTS[state.activeRole];
+      const badge = document.getElementById('topbar-role-badge');
+      badge.className = `hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${acc.badgeClass}`;
+      badge.textContent = acc.badgeText;
+      document.getElementById('quick-role-select').value = state.activeRole;
+      updateBadgesAndNotifs();
+    }
+
+    function updateBadgesAndNotifs() {
+      document.getElementById('nav-badge-order').textContent = state.orders.length;
+      document.getElementById('nav-badge-map').textContent = state.mapSources.length;
+      const pendingChecks = state.checkItems.filter(c => c.status === 'Menunggu Pemeriksaan').length;
+      document.getElementById('nav-badge-check').textContent = pendingChecks;
+      document.getElementById('nav-badge-track').textContent = state.shipments.length;
+
+      // Role-specific pending action count
+      let pendingNotifs = [];
+      if (state.activeRole === 'industri') {
+        const pendingOffers = state.offers.filter(o => o.buyer === 'PT Plastindo Nusantara' && o.status === 'Menunggu Persetujuan');
+        const pendingShips = state.shipments.filter(s => s.buyer === 'PT Plastindo Nusantara' && s.status !== 'Selesai Diolah');
+        pendingOffers.forEach(o => pendingNotifs.push(`Penawaran masuk: ${o.kg} kg ${o.material} dari ${o.seller}`));
+        pendingShips.forEach(s => pendingNotifs.push(`Pengiriman ${s.id} (${s.kg} kg) menunggu konfirmasi terima/olah`));
+      } else if (state.activeRole === 'petugas') {
+        state.checkItems.filter(c => c.status === 'Menunggu Pemeriksaan').forEach(c => pendingNotifs.push(`Antrean Inspeksi: ${c.id} (${c.kg} kg ${c.material})`));
+        if (state.mapSources.length > 0) pendingNotifs.push(`${state.mapSources.length} titik sumber material siap dipantau & dikonsolidasi`);
+      } else {
+        state.checkItems.filter(c => c.seller === 'Fadil Febriyanto' && c.status === 'Perlu Pemilahan / Pembersihan Ulang').forEach(c => pendingNotifs.push(`Perhatian QC ${c.id}: ${c.note}`));
+        state.shipments.filter(s => s.seller === 'Fadil Febriyanto' && s.status !== 'Selesai Diolah').forEach(s => pendingNotifs.push(`Pengiriman ${s.id} (${s.kg} kg) sedang menuju ${s.buyer}`));
+      }
+
+      document.getElementById('notif-badge').textContent = pendingNotifs.length;
+      const listEl = document.getElementById('notif-list');
+      if (!pendingNotifs.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Tidak ada aksi tertunda saat ini.</p>`;
+      } else {
+        listEl.innerHTML = pendingNotifs.map(n => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-700 font-medium">${n}</div>
+        `).join('');
+      }
+    }
+
+    // ==================== 4. NAVIGATION ====================
+    function openMobileDrawer() {
+      document.getElementById('app-sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-drawer-backdrop').classList.remove('hidden');
+    }
+    function closeMobileDrawer() {
+      document.getElementById('app-sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-drawer-backdrop').classList.add('hidden');
+    }
+    function toggleNotifPopover() {
+      document.getElementById('notif-popover').classList.toggle('hidden');
+    }
+
+    function navigateTo(page) {
+      state.currentPage = page;
+      closeMobileDrawer();
+      document.getElementById('topbar-page-title').textContent = PAGE_TITLES[page];
+      document.querySelectorAll('.app-page').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`page-${page}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === page) {
+          btn.classList.add('bg-yellow-50', 'text-slate-900', 'border', 'border-yellow-200');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-50');
+        } else {
+          btn.classList.remove('bg-yellow-50', 'text-slate-900', 'border', 'border-yellow-200');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-50');
+        }
+      });
+
+      renderCurrentPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentPage() {
+      updateBadgesAndNotifs();
+      if (state.currentPage === 'dashboard') renderDashboard();
+      if (state.currentPage === 'order') renderOrderPage();
+      if (state.currentPage === 'map') renderMapPage();
+      if (state.currentPage === 'check') renderCheckPage();
+      if (state.currentPage === 'track') renderTrackPage();
+      if (state.currentPage === 'profile') renderProfilePage();
+      lucide.createIcons();
+    }
+
+    // ==================== 5. BERANDA (ROLE-BASED DASHBOARD) ====================
+    function renderDashboard() {
+      const container = document.getElementById('page-dashboard');
+      const role = state.activeRole;
+      const acc = ACCOUNTS[role];
+
+      if (role === 'masyarakat') {
+        const myShips = state.shipments.filter(s => s.seller === acc.name);
+        const totalSold = myShips.reduce((sum, s) => sum + s.kg, 0) + state.offers.filter(o => o.seller === acc.name).reduce((sum, o) => sum + o.kg, 0);
+        const activeOffers = state.offers.filter(o => o.seller === acc.name).length;
+
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">Halo, ${acc.name}!</h2>
+              <p class="text-sm text-slate-500 mt-1">${acc.org} — Jual material terpilah Anda langsung ke pesanan industri terverifikasi.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="navigateTo('order')" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs shadow-xs transition flex items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Jual Material Sekarang</button>
+              <button onclick="navigateTo('map')" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-semibold text-xs transition flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4"></i> Daftarkan Stok di Peta</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Total Material Terjual</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">${totalSold} kg</p>
+              <p class="text-xs text-emerald-600 font-semibold mt-1">Tersalur ke mitra industri</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Total Pendapatan Cair</span>
+              <p class="text-2xl font-extrabold text-emerald-600 mt-2">${formatRp(state.masyarakatSaldoCair)}</p>
+              <p class="text-xs text-slate-500 mt-1">Tertahan: ${formatRp(state.masyarakatSaldoTertahan)}</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Penawaran Aktif</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">${activeOffers} Penawaran</p>
+              <p class="text-xs text-amber-600 font-semibold mt-1">Diproses & diverifikasi</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Tingkat Lolos Kualitas</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">92%</p>
+              <p class="text-xs text-emerald-600 font-semibold mt-1">Standar mutu sangat baik</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200">
+              <h3 class="text-base font-bold text-slate-900 mb-1">Tren Penjualan Material Anda</h3>
+              <p class="text-xs text-slate-500 mb-4">Volume material terjual per bulan (kg)</p>
+              <div class="h-60"><canvas id="dashChart"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900">Pesanan Industri Cocok untuk Anda</h3>
+                <button onclick="navigateTo('order')" class="text-xs font-bold text-amber-600 hover:underline">Semua →</button>
+              </div>
+              <div class="space-y-3">
+                ${state.orders.slice(0, 3).map(o => `
+                  <div class="p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-xs font-bold text-slate-900">${o.material} — ${o.buyer}</p>
+                      <p class="text-[11px] text-emerald-600 font-bold mt-0.5">${formatRp(o.price)}/kg • Sisa ${Math.max(0, o.targetKg - o.collectedKg)} kg</p>
+                    </div>
+                    <button onclick="openSellModal('${o.id}')" class="px-3 py-1.5 rounded-lg bg-yellow-400 hover:bg-yellow-500 text-slate-900 text-xs font-bold shrink-0">Jual Material</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        renderDashChart('line', ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], [{ label: 'Terjual (kg)', data: [45, 62, 78, 95, 110, totalSold], borderColor: '#EAB308', backgroundColor: 'rgba(250,204,21,0.2)', fill: true, tension: 0.35 }]);
+      }
+      else if (role === 'industri') {
+        const myOrders = state.orders.filter(o => o.buyer === acc.name);
+        const totalCollected = myOrders.reduce((sum, o) => sum + o.collectedKg, 0);
+        const myShips = state.shipments.filter(s => s.buyer === acc.name);
+        const pendingConfirm = myShips.filter(s => s.status !== 'Selesai Diolah').length;
+        const doneShips = myShips.filter(s => s.status === 'Selesai Diolah');
+        const rate = doneShips.length ? Math.round((doneShips.reduce((a, b) => a + b.processedKg, 0) / doneShips.reduce((a, b) => a + b.kg, 0)) * 100) : 98;
+
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">${acc.name}</h2>
+              <p class="text-sm text-slate-500 mt-1">${acc.org} — Kelola kebutuhan bahan baku daur ulang dan pantau realisasi pengolahan.</p>
+            </div>
+            <button onclick="openModal('modal-create-order')" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs shadow-xs transition flex items-center gap-2 self-start md:self-auto">
+              <i data-lucide="plus" class="w-4 h-4"></i> Buat Pesanan Baru
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Total Pesanan Aktif</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">${myOrders.length} Pesanan</p>
+              <p class="text-xs text-slate-500 mt-1">Terpublikasi ke pemasok</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Pasokan Terpenuhi</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">${totalCollected} kg</p>
+              <p class="text-xs text-emerald-600 font-semibold mt-1">Terverifikasi spesifikasi</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Material Diolah Jadi Bahan Baku</span>
+              <p class="text-2xl font-extrabold text-emerald-600 mt-2">${rate}%</p>
+              <p class="text-xs text-slate-500 mt-1">Dari total diterima pabrik</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Menunggu Konfirmasi Terima</span>
+              <p class="text-2xl font-extrabold text-amber-600 mt-2">${pendingConfirm} Pengiriman</p>
+              <button onclick="navigateTo('track')" class="text-xs font-bold text-amber-600 hover:underline mt-1">Buka SIRKULA Track →</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200">
+              <h3 class="text-base font-bold text-slate-900 mb-1">Realisasi Penyerapan Bahan Baku Sekunder</h3>
+              <p class="text-xs text-slate-500 mb-4">Perbandingan target vs terserap berdasarkan jenis material (kg)</p>
+              <div class="h-60"><canvas id="dashChart"></canvas></div>
+            </div>
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200">
+              <h3 class="text-base font-bold text-slate-900 mb-4">Progres Pesanan Anda</h3>
+              <div class="space-y-3.5">
+                ${myOrders.map(o => {
+                  const pct = Math.min(100, Math.round((o.collectedKg / o.targetKg) * 100));
+                  return `
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                      <div class="flex justify-between text-xs font-bold text-slate-900 mb-1">
+                        <span>${o.material}</span>
+                        <span>${o.collectedKg} / ${o.targetKg} kg (${pct}%)</span>
+                      </div>
+                      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-yellow-400 rounded-full" style="width:${pct}%"></div>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        renderDashChart('bar', ['Plastik PET', 'Plastik HDPE', 'Kertas/Karton', 'Logam'], [
+          { label: 'Target (kg)', data: [500, 350, 800, 200], backgroundColor: '#CBD5E1', borderRadius: 6 },
+          { label: 'Terserap (kg)', data: [320, 190, 540, 145], backgroundColor: '#10B981', borderRadius: 6 }
+        ]);
+      }
+      else {
+        // Petugas
+        const pendingCheck = state.checkItems.filter(c => c.status === 'Menunggu Pemeriksaan');
+        const passed = state.checkItems.filter(c => c.status === 'Memenuhi Standar').length;
+        const rework = state.checkItems.filter(c => c.status === 'Perlu Pemilahan / Pembersihan Ulang').length;
+        const rejected = state.checkItems.filter(c => c.status === 'Tidak Memenuhi Standar').length;
+        const totalChecked = passed + rework + rejected;
+        const passRate = totalChecked ? Math.round((passed / totalChecked) * 100) : 100;
+
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900">Halo, ${acc.name}!</h2>
+              <p class="text-sm text-slate-500 mt-1">${acc.org} — Kelola konsolidasi peta dan verifikasi mutu sebelum material dikirim ke industri.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="navigateTo('check')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-2"><i data-lucide="clipboard-check" class="w-4 h-4"></i> Mulai Inspeksi (${pendingCheck.length})</button>
+              <button onclick="navigateTo('map')" class="px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs transition flex items-center gap-2"><i data-lucide="map" class="w-4 h-4"></i> Konsolidasi Peta</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Menunggu Pemeriksaan</span>
+              <p class="text-2xl font-extrabold text-amber-600 mt-2">${pendingCheck.length} Batch</p>
+              <p class="text-xs text-slate-500 mt-1">Antrean SIRKULA Check</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Sumber Siap Konsolidasi</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">${state.mapSources.length} Titik</p>
+              <p class="text-xs text-slate-500 mt-1">Tersebar di Surabaya–Sidoarjo</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Tingkat Kelulusan Mutu</span>
+              <p class="text-2xl font-extrabold text-emerald-600 mt-2">${passRate}%</p>
+              <p class="text-xs text-slate-500 mt-1">Lolos standar industri</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200">
+              <span class="text-xs font-semibold text-slate-500">Total Batch Tersalurkan</span>
+              <p class="text-2xl font-extrabold text-slate-900 mt-2">${state.shipments.length} Pengiriman</p>
+              <p class="text-xs text-emerald-600 font-semibold mt-1">Terpantau di SIRKULA Track</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200">
+              <h3 class="text-base font-bold text-slate-900 mb-1">Distribusi 3 Kategori Hasil Mutu</h3>
+              <p class="text-xs text-slate-500 mb-4">Hasil verifikasi kualitas SIRKULA Check</p>
+              <div class="h-56 flex items-center justify-center"><canvas id="dashChart"></canvas></div>
+            </div>
+            <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200">
+              <h3 class="text-base font-bold text-slate-900 mb-4">Tugas Prioritas Hari Ini</h3>
+              <div class="space-y-3">
+                ${pendingCheck.length ? pendingCheck.map(c => `
+                  <div class="p-3.5 rounded-xl bg-yellow-50/60 border border-yellow-200 flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-xs font-extrabold text-slate-900">${c.id} • ${c.material} (${c.kg} kg)</span>
+                      <p class="text-[11px] text-slate-600 mt-0.5">Sumber: ${c.source} → ${c.buyer}</p>
+                    </div>
+                    <button onclick="state.selectedCheckId='${c.id}'; navigateTo('check')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-yellow-400 text-xs font-bold shrink-0">Periksa →</button>
+                  </div>
+                `).join('') : `<p class="text-xs text-slate-400 py-6 text-center">Semua antrean pemeriksaan telah selesai diproses.</p>`}
+              </div>
+            </div>
+          </div>
+        `;
+        renderDashChart('doughnut', ['Memenuhi Standar', 'Perlu Pemilahan Ulang', 'Tidak Memenuhi Standar'], [
+          { data: [Math.max(1, passed), rework, rejected], backgroundColor: ['#10B981', '#FACC15', '#EF4444'], borderWidth: 0 }
+        ]);
+      }
+    }
+
+    function renderDashChart(type, labels, datasets) {
+      const ctx = document.getElementById('dashChart');
+      if (!ctx) return;
+      if (state.charts.dashboard) state.charts.dashboard.destroy();
+      state.charts.dashboard = new Chart(ctx, {
+        type,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+          scales: type === 'doughnut' ? {} : {
+            y: { beginAtZero: true, grid: { color: '#F1F5F9' }, border: { display: false } },
+            x: { grid: { display: false }, border: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ==================== 6. SIRKULA ORDER (STRICT RBAC) ====================
+    function renderOrderPage() {
+      const container = document.getElementById('page-order');
+      const role = state.activeRole;
+
+      const filteredOrders = state.orders.filter(o => state.orderFilter === 'Semua' || o.material === state.orderFilter);
+
+      let topAction = '';
+      if (role === 'industri') {
+        topAction = `<button onclick="openModal('modal-create-order')" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs shadow-xs transition flex items-center gap-1.5 shrink-0"><i data-lucide="plus" class="w-4 h-4"></i> Buat Pesanan Bahan Baku</button>`;
+      } else if (role === 'petugas') {
+        topAction = `<button onclick="navigateTo('map')" class="px-4 py-2 rounded-xl bg-slate-900 text-yellow-400 font-bold text-xs transition flex items-center gap-1.5 shrink-0"><i data-lucide="map" class="w-4 h-4"></i> Koordinasikan ke Map / Check</button>`;
+      }
+
+      const cats = ['Semua', 'Plastik PET', 'Plastik HDPE', 'Kertas/Karton', 'Logam/Aluminium', 'Kaca'];
+
+      container.innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `
+              <button onclick="state.orderFilter='${c}'; renderOrderPage()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.orderFilter === c ? 'bg-slate-900 text-yellow-400' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c}</button>
+            `).join('')}
+          </div>
+          ${topAction}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          ${filteredOrders.map(o => {
+            const pct = Math.min(100, Math.round((o.collectedKg / o.targetKg) * 100));
+            return `
+              <div class="bg-white rounded-2xl p-5 border border-slate-200 hover:border-yellow-400 transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-3">
+                    <div>
+                      <span class="inline-block px-2 py-0.5 rounded-md bg-yellow-50 text-amber-800 border border-yellow-200 text-[10px] font-bold mb-1">${o.id}</span>
+                      <h4 class="text-base font-extrabold text-slate-900">${o.material}</h4>
+                      <p class="text-xs text-slate-500 font-medium">${o.buyer}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-sm font-extrabold text-emerald-600">${formatRp(o.price)}<span class="text-[10px] text-slate-400">/kg</span></p>
+                      <p class="text-[10px] text-slate-400">s.d. ${o.deadline}</p>
+                    </div>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 text-xs text-slate-600 space-y-1 mb-4">
+                    <p><strong class="text-slate-800">Standar Mutu:</strong> ${o.spec}</p>
+                    <p><strong class="text-slate-800">Lokasi:</strong> ${o.location}</p>
+                  </div>
+                  <div class="mb-4">
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span class="text-slate-600">${o.collectedKg} / ${o.targetKg} kg</span>
+                      <span class="text-slate-900 font-bold">${pct}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-yellow-400 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                ${role === 'masyarakat' ? `
+                  <button onclick="openSellModal('${o.id}')" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs transition">Tawarkan / Jual Material</button>
+                ` : role === 'industri' ? `
+                  <div class="text-center py-2 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-semibold text-slate-600">
+                    ${o.buyer === ACCOUNTS.industri.name ? 'Pesanan Aktif Perusahaan Anda' : 'Pesanan Mitra Industri Lain'}
+                  </div>
+                ` : `
+                  <button onclick="navigateTo('map')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-400 font-bold text-xs transition">Pantau Pasokan di Map</button>
+                `}
+              </div>`;
+          }).join('')}
+        </div>
+
+        ${(role === 'industri' || role === 'petugas') ? `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <h3 class="text-base font-bold text-slate-900 mb-4">${role === 'industri' ? 'Penawaran Masuk dari Masyarakat' : 'Monitoring Penawaran Masyarakat'}</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-400">
+                    <th class="py-3 pr-4">Penjual</th>
+                    <th class="py-3 px-4">Material & Volume</th>
+                    <th class="py-3 px-4">Tujuan Industri</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 pl-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.offers.map(of => `
+                    <tr>
+                      <td class="py-3 pr-4"><strong class="text-slate-900">${of.seller}</strong><br><span class="text-[11px] text-slate-400">${of.addr}</span></td>
+                      <td class="py-3 px-4 font-semibold text-slate-800">${of.material} (${of.kg} kg)</td>
+                      <td class="py-3 px-4 text-slate-600">${of.buyer}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${of.status === 'Disetujui' ? 'bg-emerald-50 text-emerald-700' : 'bg-yellow-50 text-amber-800'}">${of.status}</span>
+                      </td>
+                      <td class="py-3 pl-4 text-right">
+                        ${role === 'industri' && of.status === 'Menunggu Persetujuan' ? `
+                          <button onclick="approveOffer('${of.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">Setujui Penawaran</button>
+                        ` : role === 'petugas' ? `
+                          <button onclick="navigateTo('check')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">Cek di SIRKULA Check</button>
+                        ` : `<span class="text-slate-400 font-semibold">Tercatat</span>`}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function submitCreateOrder(e) {
+      e.preventDefault();
+      const newOrd = {
+        id: 'ORD-0' + (state.orders.length + 1),
+        buyer: ACCOUNTS.industri.name,
+        material: document.getElementById('ord-material').value,
+        targetKg: Number(document.getElementById('ord-target').value),
+        collectedKg: 0,
+        price: Number(document.getElementById('ord-price').value),
+        spec: document.getElementById('ord-spec').value,
+        location: document.getElementById('ord-loc').value,
+        deadline: document.getElementById('ord-deadline').value,
+        status: 'Terbuka'
+      };
+      state.orders.unshift(newOrd);
+      closeModal('modal-create-order');
+      logActivity(`${ACCOUNTS.industri.name} membuat pesanan baru: ${newOrd.targetKg} kg ${newOrd.material}.`);
+      showToast(`Pesanan ${newOrd.id} (${newOrd.material}) berhasil dipublikasikan!`);
+      renderCurrentPage();
+    }
+
+    function openSellModal(orderId) {
+      const o = state.orders.find(x => x.id === orderId);
+      if (!o) return;
+      document.getElementById('sell-order-id').value = o.id;
+      document.getElementById('sell-order-title').textContent = `${o.material} — ${o.buyer}`;
+      document.getElementById('sell-order-price').textContent = `${formatRp(o.price)}/kg • Sisa target: ${Math.max(0, o.targetKg - o.collectedKg)} kg`;
+      openModal('modal-sell-material');
+    }
+
+    function submitSellMaterial(e) {
+      e.preventDefault();
+      const oid = document.getElementById('sell-order-id').value;
+      const qty = Number(document.getElementById('sell-qty').value);
+      const cond = document.getElementById('sell-cond').value;
+      const addr = document.getElementById('sell-addr').value;
+      const o = state.orders.find(x => x.id === oid);
+      if (!o) return;
+
+      o.collectedKg += qty;
+      const estIncome = qty * o.price;
+      state.masyarakatSaldoTertahan += estIncome;
+
+      // 1. Add Offer
+      state.offers.unshift({
+        id: 'OFR-' + Math.floor(10 + Math.random() * 89),
+        orderId: o.id,
+        buyer: o.buyer,
+        seller: ACCOUNTS.masyarakat.name,
+        sellerOrg: ACCOUNTS.masyarakat.org,
+        material: o.material,
+        kg: qty,
+        price: o.price,
+        cond,
+        addr,
+        status: 'Menunggu Persetujuan'
+      });
+
+      // 2. Add to Map
+      const srcId = 'src-' + Date.now();
+      state.mapSources.push({
+        id: srcId,
+        name: ACCOUNTS.masyarakat.org,
+        owner: ACCOUNTS.masyarakat.name,
+        zone: 'Wonokromo',
+        material: o.material,
+        kg: qty,
+        cond,
+        time: 'Siap Jemput Hari Ini',
+        x: 205 + Math.floor(Math.random() * 45),
+        y: 220 + Math.floor(Math.random() * 35)
+      });
+
+      // 3. Add to Check Queue for Petugas
+      const chkId = 'CHK-' + Math.floor(103 + Math.random() * 80);
+      state.checkItems.unshift({
+        id: chkId,
+        material: o.material,
+        kg: qty,
+        seller: ACCOUNTS.masyarakat.name,
+        source: ACCOUNTS.masyarakat.org,
+        buyer: o.buyer,
+        price: o.price,
+        status: 'Menunggu Pemeriksaan',
+        category: null,
+        note: ''
+      });
+
+      closeModal('modal-sell-material');
+      logActivity(`${ACCOUNTS.masyarakat.name} menawarkan ${qty} kg ${o.material} ke ${o.buyer} (Estimasi ${formatRp(estIncome)}).`);
+      showToast(`Penawaran ${qty} kg terkirim! Data otomatis masuk ke Peta & Antrean Petugas (${chkId}).`);
+      renderCurrentPage();
+    }
+
+    function approveOffer(offerId) {
+      const of = state.offers.find(x => x.id === offerId);
+      if (!of) return;
+      of.status = 'Disetujui';
+      logActivity(`${ACCOUNTS.industri.name} menyetujui penawaran ${of.kg} kg ${of.material} dari ${of.seller}.`);
+      showToast(`Penawaran ${of.id} disetujui! Petugas siap memverifikasi kualitas.`);
+      renderCurrentPage();
+    }
+
+    // ==================== 7. SIRKULA MAP (STRICT RBAC) ====================
+    function renderMapPage() {
+      const container = document.getElementById('page-map');
+      const role = state.activeRole;
+      const cats = ['Semua', 'Plastik PET', 'Plastik HDPE', 'Kertas/Karton', 'Logam/Aluminium', 'Kaca'];
+      const filtered = state.mapSources.filter(s => state.mapFilter === 'Semua' || s.material === state.mapFilter);
+      const selectedPin = state.mapSources.find(s => s.id === state.selectedPinId) || filtered[0];
+
+      // Build consolidation lines if Petugas
+      const batchNodes = state.mapSources.filter(s => state.selectedPinIdsForBatch.has(s.id));
+      let linesSvg = '';
+      if (role === 'petugas' && batchNodes.length > 1) {
+        for (let i = 0; i < batchNodes.length - 1; i++) {
+          linesSvg += `<line x1="${batchNodes[i].x}" y1="${batchNodes[i].y}" x2="${batchNodes[i+1].x}" y2="${batchNodes[i+1].y}" stroke="#EAB308" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+        }
+      }
+
+      container.innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5">
+            ${cats.map(c => `
+              <button onclick="state.mapFilter='${c}'; renderMapPage()" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.mapFilter === c ? 'bg-slate-900 text-yellow-400' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c}</button>
+            `).join('')}
+          </div>
+          ${role === 'masyarakat' ? `
+            <button onclick="openModal('modal-add-stock')" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs flex items-center gap-1.5 shrink-0">
+              <i data-lucide="map-pin-plus" class="w-4 h-4"></i> Daftarkan Stok Material Saya
+            </button>
+          ` : role === 'petugas' ? `
+            <button onclick="autoConsolidateMap()" class="px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs flex items-center gap-1.5 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Konsolidasi Otomatis (Smart Aggregation)
+            </button>
+          ` : `
+            <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold">Mode Eksplorasi • Konsolidasi dikoordinasikan Petugas SIRKULA</span>
+          `}
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Interactive SVG Map -->
+          <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <div class="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-800">Peta Persebaran Sumber Material — Surabaya & Sidoarjo</span>
+              <span class="text-[11px] text-slate-500">${filtered.length} titik aktif</span>
+            </div>
+            <div class="relative bg-[#F1F5F9] min-h-[410px] flex-1">
+              <svg viewBox="0 0 680 410" class="w-full h-full select-none">
+                <rect width="680" height="410" fill="#F1F5F9"/>
+                <path d="M 0 140 Q 190 160, 330 220 T 680 250" fill="none" stroke="#BAE6FD" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 120 0 L 185 410" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+                <path d="M 380 0 L 440 410" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+                <path d="M 0 280 L 680 120" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+                <text x="455" y="55" fill="#94A3B8" font-size="10" font-weight="700">KENJERAN</text>
+                <text x="295" y="132" fill="#94A3B8" font-size="10" font-weight="700">GUBENG</text>
+                <text x="500" y="152" fill="#94A3B8" font-size="10" font-weight="700">SUKOLILO</text>
+                <text x="195" y="212" fill="#94A3B8" font-size="10" font-weight="700">WONOKROMO</text>
+                <text x="450" y="315" fill="#94A3B8" font-size="10" font-weight="700">RUNGKUT SIER</text>
+                <text x="315" y="388" fill="#94A3B8" font-size="10" font-weight="700">WARU</text>
+                ${linesSvg}
+                ${filtered.map(s => {
+                  const col = getMaterialColor(s.material);
+                  const isSel = (role === 'petugas' && state.selectedPinIdsForBatch.has(s.id)) || (role !== 'petugas' && selectedPin && selectedPin.id === s.id);
+                  return `
+                    <g class="cursor-pointer" onclick="handlePinClick('${s.id}')">
+                      <circle cx="${s.x}" cy="${s.y}" r="${isSel ? 19 : 13}" fill="${col}" opacity="${isSel ? 0.3 : 0.16}"/>
+                      <circle cx="${s.x}" cy="${s.y}" r="8" fill="${col}" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <rect x="${s.x - 55}" y="${s.y - 31}" width="110" height="18" rx="6" fill="#0F172A" opacity="${isSel ? 0.95 : 0.8}"/>
+                      <text x="${s.x}" y="${s.y - 19}" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="600">${s.name.slice(0, 17)}</text>
+                    </g>`;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Side Panel -->
+          <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between gap-4">
+            ${role === 'petugas' ? `
+              <div>
+                <h3 class="text-base font-bold text-slate-900 mb-1">Konsolidasi Batch Pasokan</h3>
+                <p class="text-xs text-slate-500 mb-4">Klik beberapa pin sejenis di peta untuk digabungkan menjadi 1 Batch pengiriman.</p>
+                <div class="space-y-2 max-h-56 overflow-y-auto">
+                  ${batchNodes.length ? batchNodes.map(b => `
+                    <div class="p-3 rounded-xl bg-yellow-50 border border-yellow-200 flex items-center justify-between text-xs">
+                      <div>
+                        <p class="font-bold text-slate-900">${b.name}</p>
+                        <p class="text-[11px] text-slate-500">${b.material} • ${b.zone}</p>
+                      </div>
+                      <span class="font-extrabold text-slate-900">${b.kg} kg</span>
+                    </div>
+                  `).join('') : `<div class="p-5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">Belum ada titik dipilih. Klik pin di peta atau gunakan Konsolidasi Otomatis.</div>`}
+                </div>
+              </div>
+              <div class="pt-4 border-t border-slate-100 space-y-3">
+                <div class="flex justify-between text-xs">
+                  <span class="text-slate-500">Total Berat Gabungan</span>
+                  <span class="font-extrabold text-slate-900">${batchNodes.reduce((a, b) => a + b.kg, 0)} kg</span>
+                </div>
+                <button onclick="sendMapBatchToCheck()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                  Kirim Batch ke SIRKULA Check →
+                </button>
+              </div>
+            ` : `
+              <div>
+                <h3 class="text-base font-bold text-slate-900 mb-3">Detail Titik Sumber Material</h3>
+                ${selectedPin ? `
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+                    <div>
+                      <span class="px-2 py-0.5 rounded-md bg-yellow-100 text-amber-800 text-[10px] font-bold">${selectedPin.material}</span>
+                      <h4 class="text-sm font-extrabold text-slate-900 mt-1">${selectedPin.name}</h4>
+                      <p class="text-slate-500">Pemilik: ${selectedPin.owner}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
+                      <div><span class="text-slate-400 block text-[10px]">Volume</span><strong class="text-slate-900">${selectedPin.kg} kg</strong></div>
+                      <div><span class="text-slate-400 block text-[10px]">Zona</span><strong class="text-slate-900">${selectedPin.zone}</strong></div>
+                      <div><span class="text-slate-400 block text-[10px]">Kondisi</span><strong class="text-slate-900">${selectedPin.cond}</strong></div>
+                      <div><span class="text-slate-400 block text-[10px]">Tersedia</span><strong class="text-slate-900">${selectedPin.time}</strong></div>
+                    </div>
+                  </div>
+                ` : `<p class="text-xs text-slate-400">Klik pin pada peta untuk melihat detail.</p>`}
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500">
+                ${role === 'masyarakat' ? 'Stok yang Anda daftarkan akan dipetakan dan dikonsolidasi oleh Petugas SIRKULA sesuai pesanan industri terdekat.' : 'Konsolidasi pengangkutan dari beberapa titik masyarakat dikoordinasikan oleh Petugas SIRKULA agar volume sesuai kebutuhan pabrik.'}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePinClick(id) {
+      state.selectedPinId = id;
+      if (state.activeRole === 'petugas') {
+        if (state.selectedPinIdsForBatch.has(id)) state.selectedPinIdsForBatch.delete(id);
+        else state.selectedPinIdsForBatch.add(id);
+      }
+      renderMapPage();
+    }
+
+    function autoConsolidateMap() {
+      state.selectedPinIdsForBatch.clear();
+      const targetMat = state.mapFilter === 'Semua' ? 'Plastik PET' : state.mapFilter;
+      state.mapSources.filter(s => s.material === targetMat).forEach(s => state.selectedPinIdsForBatch.add(s.id));
+      renderMapPage();
+      showToast(`Smart Aggregation menggabungkan semua sumber ${targetMat}.`);
+    }
+
+    function sendMapBatchToCheck() {
+      const nodes = state.mapSources.filter(s => state.selectedPinIdsForBatch.has(s.id));
+      if (!nodes.length) {
+        showToast('Pilih minimal satu titik sumber di peta terlebih dahulu.', 'warning');
+        return;
+      }
+      const totalKg = nodes.reduce((a, b) => a + b.kg, 0);
+      const chkId = 'CHK-' + Math.floor(105 + Math.random() * 85);
+      state.checkItems.unshift({
+        id: chkId,
+        material: nodes[0].material,
+        kg: totalKg,
+        seller: nodes[0].owner,
+        source: nodes.map(n => n.name).join(' + '),
+        buyer: 'PT Plastindo Nusantara',
+        price: 3200,
+        status: 'Menunggu Pemeriksaan',
+        category: null,
+        note: ''
+      });
+      state.selectedCheckId = chkId;
+      state.selectedPinIdsForBatch.clear();
+      logActivity(`Petugas mengkonsolidasi ${nodes.length} sumber (${totalKg} kg ${nodes[0].material}) ke antrean ${chkId}.`);
+      showToast(`Batch ${chkId} (${totalKg} kg) dikirim ke SIRKULA Check!`);
+      navigateTo('check');
+    }
+
+    function submitAddStock(e) {
+      e.preventDefault();
+      const zone = document.getElementById('stk-zone').value;
+      const base = ZONE_COORDS[zone] || { x: 250, y: 200 };
+      const newSrc = {
+        id: 'src-' + Date.now(),
+        name: ACCOUNTS.masyarakat.org,
+        owner: ACCOUNTS.masyarakat.name,
+        zone,
+        material: document.getElementById('stk-material').value,
+        kg: Number(document.getElementById('stk-kg').value),
+        cond: document.getElementById('stk-cond').value,
+        time: document.getElementById('stk-time').value,
+        x: base.x + Math.floor(Math.random() * 24 - 12),
+        y: base.y + Math.floor(Math.random() * 24 - 12)
+      };
+      state.mapSources.push(newSrc);
+      state.selectedPinId = newSrc.id;
+      closeModal('modal-add-stock');
+      logActivity(`${ACCOUNTS.masyarakat.name} mendaftarkan stok ${newSrc.kg} kg ${newSrc.material} di zona ${zone}.`);
+      showToast(`Stok ${newSrc.kg} kg ${newSrc.material} berhasil ditambahkan ke peta!`);
+      renderCurrentPage();
+    }
+
+    // ==================== 8. SIRKULA CHECK (STRICT RBAC) ====================
+    function renderCheckPage() {
+      const container = document.getElementById('page-check');
+      const role = state.activeRole;
+
+      if (role === 'petugas') {
+        const queue = state.checkItems.filter(c => c.status === 'Menunggu Pemeriksaan');
+        const history = state.checkItems.filter(c => c.status !== 'Menunggu Pemeriksaan');
+        if (queue.length && !queue.some(q => q.id === state.selectedCheckId)) {
+          state.selectedCheckId = queue[0].id;
+        }
+        const cur = queue.find(q => q.id === state.selectedCheckId);
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Queue List -->
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-slate-900">Antrean Pemeriksaan</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-yellow-100 text-amber-800 text-xs font-bold">${queue.length} Menunggu</span>
+              </div>
+              <div class="space-y-2.5">
+                ${queue.length ? queue.map(q => `
+                  <button onclick="state.selectedCheckId='${q.id}'; renderCheckPage()" class="w-full text-left p-3.5 rounded-xl border transition ${q.id === state.selectedCheckId ? 'border-yellow-400 bg-yellow-50/70' : 'border-slate-200 hover:bg-slate-50'}">
+                    <div class="flex justify-between text-xs font-extrabold text-slate-900 mb-0.5">
+                      <span>${q.id}</span>
+                      <span class="text-amber-700">${q.kg} kg</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-700">${q.material}</p>
+                    <p class="text-[11px] text-slate-500 truncate">${q.source}</p>
+                  </button>
+                `).join('') : `<div class="p-6 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">Tidak ada antrean pemeriksaan saat ini.</div>`}
+              </div>
+            </div>
+
+            <!-- Inspection Workbench -->
+            <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200">
+              ${cur ? `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                  <div>
+                    <h3 class="text-base font-bold text-slate-900">Workbench Inspeksi: ${cur.id}</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">${cur.material} (${cur.kg} kg) • ${cur.source} → <strong>${cur.buyer}</strong></p>
+                  </div>
+                  <span id="live-qc-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Memenuhi Standar (Lolos)</span>
+                </div>
+
+                <form onsubmit="submitInspection(event)" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">1. Kesesuaian Jenis Material</label>
+                      <select id="qc-jenis" onchange="updateLiveQcPreview()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium">
+                        <option value="3">Sesuai Spesifikasi</option>
+                        <option value="1">Campur / Tidak Sesuai</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">2. Kebersihan Material</label>
+                      <select id="qc-bersih" onchange="updateLiveQcPreview()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium">
+                        <option value="3">Bersih & Kering</option>
+                        <option value="2">Cukup Bersih</option>
+                        <option value="1">Kotor / Berminyak</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">3. Tingkat Kontaminasi</label>
+                      <select id="qc-kontam" onchange="updateLiveQcPreview()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium">
+                        <option value="3">Rendah (&lt; 2%)</option>
+                        <option value="2">Sedang (2% – 5%)</option>
+                        <option value="1">Tinggi (&gt; 5%)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-semibold text-slate-700 mb-1.5">4. Kondisi Fisik</label>
+                      <select id="qc-fisik" onchange="updateLiveQcPreview()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-xs font-medium">
+                        <option value="3">Utuh & Terpilah</option>
+                        <option value="2">Perlu Sortir Ulang</option>
+                        <option value="1">Rusak Berat</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Catatan Pemeriksaan untuk Masyarakat / Industri</label>
+                    <input type="text" id="qc-note" value="Material bersih, terpilah baik, memenuhi standar industri." required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs" />
+                  </div>
+                  <div class="pt-2 flex justify-end">
+                    <button type="submit" id="qc-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition">
+                      Verifikasi & Salurkan ke Industri (SIRKULA Track)
+                    </button>
+                  </div>
+                </form>
+              ` : `<div class="py-12 text-center text-sm text-slate-400">Pilih batch dari antrean sebelah kiri untuk melakukan pemeriksaan kualitas.</div>`}
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <h3 class="text-base font-bold text-slate-900 mb-4">Riwayat Hasil Pemeriksaan</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] uppercase text-slate-400">
+                    <th class="py-3 pr-4">Batch</th>
+                    <th class="py-3 px-4">Material</th>
+                    <th class="py-3 px-4">Kategori Hasil</th>
+                    <th class="py-3 pl-4">Catatan Petugas</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${history.map(h => `
+                    <tr>
+                      <td class="py-3 pr-4 font-bold text-slate-900">${h.id}</td>
+                      <td class="py-3 px-4">${h.material} (${h.kg} kg)</td>
+                      <td class="py-3 px-4">${renderQcBadge(h.status)}</td>
+                      <td class="py-3 pl-4 text-slate-600">${h.note}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        // Read-only view for Masyarakat & Industri
+        const items = role === 'masyarakat'
+          ? state.checkItems.filter(c => c.seller === ACCOUNTS.masyarakat.name)
+          : state.checkItems.filter(c => c.buyer === ACCOUNTS.industri.name);
+
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">${role === 'masyarakat' ? 'Status & Sertifikat Hasil Pemeriksaan Material Anda' : 'Laporan Verifikasi Kualitas (QC Report) Masuk'}</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Pemeriksaan dilakukan secara independen oleh Petugas Pemeriksa SIRKULA sebelum pengiriman.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Mode Baca (Read-Only)</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${items.map(c => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slate-900">${c.id} • ${c.material} (${c.kg} kg)</span>
+                    ${renderQcBadge(c.status)}
+                  </div>
+                  <p class="text-xs text-slate-600"><strong>Sumber:</strong> ${c.source} → <strong>${c.buyer}</strong></p>
+                  <div class="p-3 rounded-lg bg-white border border-slate-200 text-xs text-slate-600">
+                    <strong class="text-slate-800 block mb-0.5">Catatan Petugas:</strong>
+                    ${c.note || 'Sedang dalam antrean pemeriksaan petugas.'}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderQcBadge(status) {
+      if (status === 'Memenuhi Standar') return `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">Memenuhi Standar (Lolos)</span>`;
+      if (status === 'Perlu Pemilahan / Pembersihan Ulang') return `<span class="px-2.5 py-1 rounded-lg bg-yellow-50 text-amber-800 border border-yellow-200 text-[11px] font-bold">Perlu Pemilahan Ulang</span>`;
+      if (status === 'Tidak Memenuhi Standar') return `<span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold">Tidak Memenuhi Standar</span>`;
+      return `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[11px] font-bold">Menunggu Pemeriksaan</span>`;
+    }
+
+    function evaluateQcScore() {
+      const score = Number(document.getElementById('qc-jenis').value) +
+                    Number(document.getElementById('qc-bersih').value) +
+                    Number(document.getElementById('qc-kontam').value) +
+                    Number(document.getElementById('qc-fisik').value);
+      if (score >= 10) return { status: 'Memenuhi Standar', btnText: 'Verifikasi & Salurkan ke Industri (SIRKULA Track)', btnClass: 'bg-emerald-600 hover:bg-emerald-700 text-white', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+      if (score >= 7) return { status: 'Perlu Pemilahan / Pembersihan Ulang', btnText: 'Kembalikan ke Masyarakat untuk Perbaikan', btnClass: 'bg-yellow-400 hover:bg-yellow-500 text-slate-900', badgeClass: 'bg-yellow-50 text-amber-800 border-yellow-200' };
+      return { status: 'Tidak Memenuhi Standar', btnText: 'Catat Penolakan Batch', btnClass: 'bg-rose-600 hover:bg-rose-700 text-white', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' };
+    }
+
+    function updateLiveQcPreview() {
+      const res = evaluateQcScore();
+      const badge = document.getElementById('live-qc-badge');
+      const btn = document.getElementById('qc-submit-btn');
+      badge.textContent = res.status;
+      badge.className = `px-3 py-1.5 rounded-xl text-xs font-bold border ${res.badgeClass}`;
+      btn.textContent = res.btnText;
+      btn.className = `px-5 py-2.5 rounded-xl font-bold text-xs shadow-xs transition ${res.btnClass}`;
+    }
+
+    function submitInspection(e) {
+      e.preventDefault();
+      const item = state.checkItems.find(c => c.id === state.selectedCheckId);
+      if (!item) return;
+      const res = evaluateQcScore();
+      item.status = res.status;
+      item.category = res.status;
+      item.note = document.getElementById('qc-note').value.trim();
+
+      if (res.status === 'Memenuhi Standar') {
+        item.dispatched = true;
+        const trkId = 'TRK-' + Math.floor(502 + Math.random() * 90);
+        state.shipments.unshift({
+          id: trkId,
+          batchId: item.id,
+          material: item.material,
+          kg: item.kg,
+          seller: item.seller,
+          origin: item.source,
+          buyer: item.buyer,
+          price: item.price,
+          stage: 3,
+          receivedKg: 0,
+          rejectedKg: 0,
+          processedKg: 0,
+          status: 'Dalam Pengiriman',
+          payoutStatus: 'Menunggu Konfirmasi Industri'
+        });
+        state.selectedTrackId = trkId;
+        logActivity(`Petugas meloloskan ${item.id} (${item.kg} kg ${item.material}) dan menyalurkannya via ${trkId}.`);
+        showToast(`${item.id} Lolos Uji Mutu! Pengiriman ${trkId} dibuat di SIRKULA Track.`);
+      } else {
+        logActivity(`Petugas mencatat hasil ${item.id}: ${res.status}.`);
+        showToast(`Hasil pemeriksaan ${item.id} (${res.status}) telah dikirim ke masyarakat.`, 'warning');
+      }
+      renderCurrentPage();
+    }
+
+    // ==================== 9. SIRKULA TRACK (STRICT RBAC) ====================
+    function renderTrackPage() {
+      const container = document.getElementById('page-track');
+      const role = state.activeRole;
+
+      const visibleShips = role === 'masyarakat'
+        ? state.shipments.filter(s => s.seller === ACCOUNTS.masyarakat.name)
+        : role === 'industri'
+        ? state.shipments.filter(s => s.buyer === ACCOUNTS.industri.name)
+        : state.shipments;
+
+      if (visibleShips.length && !visibleShips.some(s => s.id === state.selectedTrackId)) {
+        state.selectedTrackId = visibleShips[0].id;
+      }
+      const cur = visibleShips.find(s => s.id === state.selectedTrackId);
+      const stages = ['Terkonsolidasi', 'Lolos Check', 'Dalam Pengiriman', 'Diterima Industri', 'Diolah Jadi Bahan Baku'];
+
+      const totalSent = state.shipments.reduce((a, b) => a + b.kg, 0);
+      const totalProc = state.shipments.reduce((a, b) => a + b.processedKg, 0);
+      const totalRej = state.shipments.reduce((a, b) => a + b.rejectedKg, 0);
+      const procPct = totalSent ? Math.round((totalProc / totalSent) * 100) : 0;
+
+      container.innerHTML = `
+        ${role === 'petugas' ? `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-[11px] text-slate-500">Total Terkirim</span><p class="text-xl font-extrabold text-slate-900 mt-1">${totalSent} kg</p></div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-[11px] text-slate-500">Berhasil Diolah</span><p class="text-xl font-extrabold text-emerald-600 mt-1">${totalProc} kg</p></div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-[11px] text-slate-500">Ditolak Industri</span><p class="text-xl font-extrabold text-rose-600 mt-1">${totalRej} kg</p></div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-[11px] text-slate-500">Realisasi Pengolahan</span><p class="text-xl font-extrabold text-amber-600 mt-1">${procPct}%</p></div>
+          </div>
+        ` : ''}
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Shipments List -->
+          <div class="lg:col-span-4 space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Daftar Pengiriman Batch</h3>
+            ${visibleShips.map(s => `
+              <button onclick="state.selectedTrackId='${s.id}'; renderTrackPage()" class="w-full text-left p-4 rounded-2xl border transition ${cur && s.id === cur.id ? 'border-yellow-400 bg-yellow-50/70' : 'border-slate-200 bg-white hover:bg-slate-50'}">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-extrabold text-slate-900">${s.id}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${s.status === 'Selesai Diolah' ? 'bg-emerald-50 text-emerald-700' : 'bg-yellow-100 text-amber-800'}">${s.status}</span>
+                </div>
+                <p class="text-xs font-bold text-slate-800">${s.material} • ${s.kg} kg</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">${s.origin} → ${s.buyer}</p>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Selected Shipment Detail -->
+          <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 space-y-6">
+            ${cur ? `
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-extrabold text-amber-600">${cur.id} (Batch ${cur.batchId})</span>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">${cur.material} — ${cur.kg} kg</h3>
+                  <p class="text-xs text-slate-500 mt-0.5">Asal: ${cur.origin} → Tujuan: <strong>${cur.buyer}</strong></p>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${cur.status === 'Selesai Diolah' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-yellow-50 text-amber-800 border border-yellow-200'}">${cur.status}</span>
+              </div>
+
+              <!-- 5-Stage Visual Stepper -->
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                ${stages.map((st, i) => {
+                  const active = (i + 1) <= cur.stage;
+                  return `
+                    <div class="p-3 rounded-xl border text-center ${active ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-400'}">
+                      <span class="w-5 h-5 rounded-full mx-auto mb-1.5 flex items-center justify-center text-[10px] font-bold ${active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-500'}">${i + 1}</span>
+                      <p class="text-[11px] font-bold leading-tight">${st}</p>
+                    </div>`;
+                }).join('')}
+              </div>
+
+              <!-- Role-Specific Action / Status Panel -->
+              ${role === 'industri' && cur.stage < 5 ? `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                  <h4 class="text-sm font-extrabold text-slate-900">Panel Konfirmasi Industri</h4>
+                  ${cur.stage === 3 ? `
+                    <div class="grid grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Diterima (kg)</label>
+                        <input type="number" id="trk-rec-kg" value="${cur.kg}" min="0" max="${cur.kg}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-emerald-700 bg-white" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Ditolak (kg)</label>
+                        <input type="number" id="trk-rej-kg" value="0" min="0" max="${cur.kg}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-rose-600 bg-white" />
+                      </div>
+                    </div>
+                    <button onclick="confirmReceiveShipment('${cur.id}')" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs transition">
+                      Konfirmasi Penerimaan di Pabrik
+                    </button>
+                  ` : `
+                    <p class="text-xs text-slate-600">Material sebanyak <strong>${cur.receivedKg} kg</strong> telah diterima pabrik. Klik tombol di bawah jika material telah masuk proses pengolahan menjadi bahan baku sekunder.</p>
+                    <button onclick="confirmProcessShipment('${cur.id}')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                      Konfirmasi Pengolahan Bahan Baku Sekunder & Cairkan Dana
+                    </button>
+                  `}
+                </div>
+              ` : `
+                <div class="p-4 rounded-xl ${cur.status === 'Selesai Diolah' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700'} border text-xs flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <strong>Status Pencairan Dana:</strong> ${cur.payoutStatus}
+                    ${cur.status === 'Selesai Diolah' ? `<span class="block mt-0.5">Realisasi: <strong>${cur.processedKg} kg</strong> diolah menjadi bahan baku sekunder (Ditolak: ${cur.rejectedKg} kg).</span>` : ''}
+                  </div>
+                  <span class="font-extrabold text-sm">${formatRp((cur.processedKg || cur.kg) * cur.price)}</span>
+                </div>
+              `}
+            ` : `<p class="text-xs text-slate-400 text-center py-10">Belum ada data pengiriman.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmReceiveShipment(id) {
+      const s = state.shipments.find(x => x.id === id);
+      if (!s) return;
+      s.receivedKg = Number(document.getElementById('trk-rec-kg').value);
+      s.rejectedKg = Number(document.getElementById('trk-rej-kg').value);
+      s.stage = 4;
+      s.status = 'Diterima Industri';
+      logActivity(`${ACCOUNTS.industri.name} mengonfirmasi penerimaan ${s.receivedKg} kg pada ${s.id}.`);
+      showToast(`Penerimaan ${s.id} (${s.receivedKg} kg) dikonfirmasi! Lanjutkan ke konfirmasi pengolahan.`);
+      renderCurrentPage();
+    }
+
+    function confirmProcessShipment(id) {
+      const s = state.shipments.find(x => x.id === id);
+      if (!s) return;
+      s.processedKg = s.receivedKg;
+      s.stage = 5;
+      s.status = 'Selesai Diolah';
+      s.payoutStatus = 'Dana Cair ke Saldo';
+
+      const payout = s.processedKg * s.price;
+      if (s.seller === ACCOUNTS.masyarakat.name) {
+        state.masyarakatSaldoCair += payout;
+        state.masyarakatSaldoTertahan = Math.max(0, state.masyarakatSaldoTertahan - payout);
+      }
+      logActivity(`${ACCOUNTS.industri.name} menyelesaikan pengolahan ${s.processedKg} kg (${s.id}). Dana ${formatRp(payout)} cair ke penjual.`);
+      showToast(`Pengolahan ${s.id} selesai! Saldo ${formatRp(payout)} otomatis cair ke masyarakat.`);
+      renderCurrentPage();
+    }
+
+    // ==================== 10. PROFIL SAYA ====================
+    function renderProfilePage() {
+      const container = document.getElementById('page-profile');
+      const acc = ACCOUNTS[state.activeRole];
+      const initials = acc.name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+      container.innerHTML = `
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl ${acc.avatarBg} font-extrabold text-xl flex items-center justify-center shrink-0">${initials}</div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-xl font-extrabold text-slate-900">${acc.name}</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${acc.badgeClass}">${acc.badgeText}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${acc.org} • ${acc.location}</p>
+              <p class="text-xs text-slate-400 mt-0.5">${acc.email} • ${acc.phone}</p>
+            </div>
+          </div>
+          <button onclick="handleLogout()" class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition self-start sm:self-center">
+            Keluar dari Akun
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200">
+          <h3 class="text-base font-bold text-slate-900 mb-4">Riwayat Aktivitas Real-Time Sesi Ini</h3>
+          <div class="divide-y divide-slate-100">
+            ${state.activities.map(a => `
+              <div class="py-3 flex items-center justify-between gap-3 text-xs">
+                <span class="text-slate-700 font-medium">${a.text}</span>
+                <span class="text-[11px] text-slate-400 shrink-0">${a.time}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
